@@ -7,6 +7,7 @@ Academic writing and research utilities — ابزارهای دانشگاهی و
 | Project | Version | Platform |
 |---|---|---|
 | [Persian NimFaseleh](persian-nimfaseleh/) | 1.0.0 | Microsoft Word for Windows |
+| [Word Equation Formatter](word-equation-formatter/) | 1.0.0 | Microsoft Word for Windows |
 
 ## فارسی
 این مخزن برای توسعه ابزارهای نگارش دانشگاهی و پژوهش ایجاد شده است. نخستین ابزار، اصلاح نیم‌فاصله فارسی با VBA است. واژه‌نامه شامل اصطلاحات عمومی، دانشگاهی، شیمی و مهندسی عمران است؛ پوشش کامل یا صحت همه صورت‌ها تضمین نمی‌شود.
