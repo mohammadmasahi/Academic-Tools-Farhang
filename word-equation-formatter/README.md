@@ -1,12 +1,18 @@
 # Word Equation Formatter
 
-A small Microsoft Word macro for students, researchers and anyone preparing Persian documents with mathematical equations. You do not need to know programming to use it.
+I wanted to check the digits and decimal separators in my thesis without opening each equation in turn. This VBA macro works on native Word equations.
 
 > **Experimental:** Always work on a copy. The macro has not been tested in desktop Word by the project authoring environment. The illustrations below are instructional diagrams, not screenshots or evidence of successful execution.
 
 ## What does it do?
 
-The macro attempts to format native Word equations automatically instead of editing them one by one.
+Start on a copy. Compare one decimal, one fraction and one exponent with the original before you use the result.
+
+<div dir="rtl" lang="fa">
+
+اگر مسئله‌ات رقم‌ها و ممیز داخل فرمول‌های ورد است، اول روی کپی سند امتحان کن. یک عدد اعشاری، یک کسر و یک توان را با اصل سند مقایسه کن. این ابزار روی عکس فرمول کار نمی‌کند.
+
+</div>
 
 | Item | Before | Intended result |
 | --- | --- | --- |

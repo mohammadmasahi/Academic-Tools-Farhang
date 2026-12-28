@@ -1,34 +1,31 @@
-# Academic Tools | Farhang
+<p align="right"><a href="#فارسی">فارسی</a></p>
 
-Academic writing and research utilities — ابزارهای دانشگاهی و پژوهشی فرهنگ
+# Farhang
 
-## Projects
+I kept running into the same three problems while writing my thesis in Persian. Each of these VBA tools tackles one of them in Word for Windows.
 
-| Project | Version | Platform |
-|---|---|---|
-| [Persian NimFaseleh](persian-nimfaseleh/) | 1.0.0 | Microsoft Word for Windows |
-| [Word Equation Formatter](word-equation-formatter/) | 1.0.0 | Microsoft Word for Windows |
+| What I want to do | Where to start |
+| --- | --- |
+| Review Persian half-spaces one at a time | [NimFaseleh](persian-nimfaseleh/) |
+| Check the appearance of digits and decimals inside Word equations | [Equation Formatter](word-equation-formatter/) |
+| Review spacing, punctuation, letters and digits in the body of a document | [Thesis Formatter](thesis-formatter/) · preview |
+
+Start with a copy. Try one paragraph or a short sample first, then compare it with the original in Word. For equations, check the order of the digits on both sides of the decimal separator.
+
+[Word VBA releases](https://github.com/mohammadmasahi/Academic-Tools-Farhang/releases) · [Thesis Formatter preview](https://github.com/mohammadmasahi/Academic-Tools-Farhang/releases/tag/thesis-formatter-v0.1.0) · [NimFaseleh 1.0.0](https://github.com/mohammadmasahi/Academic-Tools-Farhang/releases/tag/v1.0.0)
+
+The half-space list includes terms from civil engineering and chemistry. ChatGPT helped me write and review the macros and their guides. The [BSD 3-Clause license](thesis-formatter/LICENSE) covers Thesis Formatter only. Check each tool's guide for its limits.
 
 ## فارسی
-این مخزن برای توسعه ابزارهای نگارش دانشگاهی و پژوهش ایجاد شده است. نخستین ابزار، اصلاح نیم‌فاصله فارسی با VBA است. واژه‌نامه شامل اصطلاحات عمومی، دانشگاهی، شیمی و مهندسی عمران است؛ پوشش کامل یا صحت همه صورت‌ها تضمین نمی‌شود.
 
-## Development
-Each project has its own README and version directory. Review changes before committing. Do not commit private academic documents.
+<div dir="rtl" lang="fa">
 
-## Author and licensing
-Mohammad Masahi — AI-assisted development. No open-source license has been selected yet.
+وقتی داشتم پایان‌نامه‌ام را می‌نوشتم، بعضی اصلاحات را بعد از هر ویرایش دوباره انجام می‌دادم. برای همین سه ابزار جدا برای ورد ویندوز آماده کردم.
 
-<!-- masahi-release-index:start -->
-## Releases | نسخه‌ها
+- اگر فقط می‌خواهی جاهایی مثل «کتاب ها» را پیدا کنی و خودت دربارهٔ نیم‌فاصله تصمیم بگیری، از [نیم‌فاصله](persian-nimfaseleh/) شروع کن.
+- اگر مشکل داخل خود فرمول است، [ویرایشگر معادله](word-equation-formatter/) را روی یک کپی امتحان کن.
+- برای اصلاح عددها، حروف و نشانه‌ها در متن معمولی، [ماکروی پایان‌نامه](thesis-formatter/README.fa.md) را باز کن. این نسخه هنوز آزمایشی است.
 
-[![Word VBA Releases](https://img.shields.io/badge/Word%20VBA%20Releases-185ABD?logo=microsoftword&logoColor=white)](https://github.com/mohammadmasahi/Academic-Tools-Farhang/releases)
+اول چند خط را امتحان کن. مخصوصاً در فرمول‌ها، بخش صحیح و اعشاری عدد را با نسخهٔ اصلی مقایسه کن.
 
-**Repository languages:** VBA, Python
-
-**[Thesis Formatter](thesis-formatter/)** — Persian Word VBA macro (preview). [BSD-3-Clause license](thesis-formatter/LICENSE) applies only to that project; earlier tools and their licenses are unchanged.
-
-| Release | Technology / download | Status | Assets |
-|---|---|---|---|
-| [Thesis Formatter v0.1.0 (preview)](https://github.com/mohammadmasahi/Academic-Tools-Farhang/releases/tag/thesis-formatter-v0.1.0) | 📘 Word / VBA [![Word VBA Releases](https://img.shields.io/badge/Word%20VBA%20Releases-185ABD?logo=microsoftword&logoColor=white)](https://github.com/mohammadmasahi/Academic-Tools-Farhang/releases/tag/thesis-formatter-v0.1.0) | Pre-release | SHA256SUMS.txt, ThesisFormatter-v0.1.0.zip, ThesisFormatter.bas |
-| [Farhang v1.0.0 - Persian NimFaseleh](https://github.com/mohammadmasahi/Academic-Tools-Farhang/releases/tag/v1.0.0) | 📘 Word / VBA [![Word VBA Releases](https://img.shields.io/badge/Word%20VBA%20Releases-185ABD?logo=microsoftword&logoColor=white)](https://github.com/mohammadmasahi/Academic-Tools-Farhang/releases/tag/v1.0.0) | Release | Academic-Tools-Farhang.zip |
-<!-- masahi-release-index:end -->
+</div>
