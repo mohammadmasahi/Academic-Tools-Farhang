@@ -943,10 +943,38 @@ Private Function IsStandaloneDecimal(ByVal s As String, ByVal pos As Long) As Bo
     End If
     If b < Len(s) Then
         c = Mid$(s, b + 1, 1)
-        If IsWordChar(c) Or IsDecimalSeparator(c) Or c = "/" Or c = "," Or c = ChrW(&H66C) Then Exit Function
+        ' A sentence stop followed by whitespace or the paragraph mark is safe.
+        If c = "." Then
+            If b + 1 < Len(s) Then
+                Select Case Mid$(s, b + 2, 1)
+                    Case " ", vbTab, vbCr, vbLf, ChrW(160), ChrW(11)
+                        ' Sentence boundary.
+                    Case Else
+                        Exit Function
+                End Select
+            End If
+        ElseIf IsWordChar(c) Or IsDecimalSeparator(c) Or c = "/" Or c = "," Or c = ChrW(&H66C) Then
+            Exit Function
+        End If
     End If
     IsStandaloneDecimal = True
 End Function
+
+Public Sub TestDecimalBoundaries()
+    If Not IsStandaloneDecimal("3.14.", 2) Then GoTo Failed
+    If Not IsStandaloneDecimal("3.14." & vbCr, 2) Then GoTo Failed
+    If Not IsStandaloneDecimal("3.14. Next", 2) Then GoTo Failed
+    If Not IsStandaloneDecimal(ChrW(&H6F3) & ChrW(&H66B) & ChrW(&H6F1) & ".", 2) Then GoTo Failed
+    If IsStandaloneDecimal("1.2.3", 2) Then GoTo Failed
+    If IsStandaloneDecimal("1.2.3", 4) Then GoTo Failed
+    If IsStandaloneDecimal("192.168.0.1", 4) Then GoTo Failed
+    If IsStandaloneDecimal("3.14.txt", 2) Then GoTo Failed
+    If IsStandaloneDecimal("3.14...", 2) Then GoTo Failed
+    MsgBox "9 decimal checks passed."
+    Exit Sub
+Failed:
+    Err.Raise vbObjectError + 301, "TestDecimalBoundaries", "Decimal boundary check failed."
+End Sub
 
 Private Function IsDecimalSeparator(ByVal ch As String) As Boolean
     If ch = "." Or ch = ChrW(&H66B) Then

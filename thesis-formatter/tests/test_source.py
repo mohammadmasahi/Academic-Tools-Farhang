@@ -24,6 +24,23 @@ class SourceTests(unittest.TestCase):
             self.assertIn(phrase,S)
         self.assertNotIn('ActiveDocument.SaveCopyAs',S)
         self.assertNotIn('msoControlCheckBox',S)
+    def test_terminal_stop(self):
+        body=S.split("Private Function IsStandaloneDecimal")[1].split("End Function")[0]
+        self.assertIn('If c = "." Then', body)
+        self.assertIn('If b + 1 < Len(s) Then', body)
+        self.assertRegex(body, r'Select Case Mid\$\(s, b \+ 2, 1\)\s+Case " ", vbTab, vbCr, vbLf, ChrW\(160\), ChrW\(11\)')
+        self.assertRegex(body, r'Case Else\s+Exit Function\s+End Select')
+    def test_number_chain_guards(self):
+        body=S.split("Private Function IsStandaloneDecimal")[1].split("End Function")[0]
+        self.assertEqual(body.count('IsWordChar(c) Or IsDecimalSeparator(c) Or c = "/" Or c = "," Or c = ChrW(&H66C)'), 2)
+        self.assertIn('c = Mid$(s, a - 1, 1)',body)
+        self.assertIn('c = Mid$(s, b + 1, 1)',body)
+    def test_word_cases(self):
+        self.assertIn("Public Sub TestDecimalBoundaries()", S)
+        body=S.split("Public Sub TestDecimalBoundaries()")[1].split("End Sub")[0]
+        self.assertEqual(body.count("If Not IsStandaloneDecimal("),4)
+        self.assertEqual(body.count("If IsStandaloneDecimal("),5)
+        self.assertNotIn("ActiveDocument", body)
     def test_project_license(self):
         self.assertIn('BSD 3-Clause', (P.parents[1]/'LICENSE').read_text())
 if __name__=="__main__":unittest.main()
